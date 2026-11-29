@@ -2,6 +2,23 @@
 
 Snapshot: 2026-11-12. Recheck GitHub and App Store Connect before taking release action.
 
+**Update 2026-11-29 — the red `macOS App Store` runs are stale.** The
+`macOS App Store` workflow (`.github/workflows/macos-appstore.yml`) failed on
+2026-11-20 (runs at 18:42, 19:46 and 21:03 UTC) with `The bundle version must
+be higher than the previously uploaded version`. Those runs tried to upload
+2.3.2 build 19 again; build 19 was already uploaded on 2026-11-12 (below), so
+that rejection is expected. The iOS 2.3.2+19 release succeeded on 2026-11-22.
+Next steps:
+
+1. Read-only: check the macOS 2.3.2 review state in App Store Connect
+   (approved, rejected or still waiting). Do not re-run the workflow for
+   build 19.
+2. Any further macOS upload needs a higher build number: bump
+   `pubspec.yaml` from `2.3.2+19` to at least `+20`, or a new marketing
+   version if 2.3.2 is already live. iOS shares the number, and its build 19
+   is used too.
+3. Uploading and submitting are owner decisions: get explicit approval first.
+
 Apple rejected macOS 2.3.1 build 16 because the installed name was Runner. The corrected build 17 is now **READY_FOR_SALE**, confirmed by the read-only [App Store audit](https://github.com/CrispStrobe/CrispChess/actions/runs/43232579031). Preserve bundle ID `com.crispstrobe.crispchess`. Apple has closed the 2.3.1 build train.
 
 [PR #24](https://github.com/CrispStrobe/CrispChess/pull/24) was merged after the [release job](https://github.com/CrispStrobe/CrispChess/actions/runs/43233782365) validated the signed 2.3.2 build 19 package, installed it, passed English and German native launch checks, and uploaded it. The job then failed to submit because English and German What's New text was absent. The missing text was added and the existing empty submission was completed without re-uploading. A read-only App Store query confirmed macOS 2.3.2 build 19 is **WAITING_FOR_REVIEW**. Screenshots of both native windows were inspected. Review approval remains pending; recheck live state rather than assuming it was approved.
